@@ -1,4 +1,5 @@
 ﻿import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -39,6 +40,7 @@ import {
   topicDriftDetected,
   topicOverlap
 } from "../src/healthMonitor.js";
+import { CONVERSATION_STARTERS } from "../src/starterPrompts.js";
 import { groupSessionsForSidebar, removeSessionById } from "../src/sessionViewModel.js";
 import {
   isValidEmail,
@@ -402,8 +404,8 @@ test("composeClarifiedPrompt appends answers and assumptions", () => {
   assert.match(prompt, /Confirmed working assumptions:/);
 });
 
-test("conversation health triggers after twenty exchanges", () => {
-  const turns = Array.from({ length: 20 }, (_, index) => ({
+test("conversation health triggers after five exchanges", () => {
+  const turns = Array.from({ length: 5 }, (_, index) => ({
     prompt: `Continue the architecture prototype ${index}`,
     phase1Result: { goal: "Build the prototype" },
     phase2Result: { answer: "Decision: keep the guided chat model." }
@@ -411,7 +413,7 @@ test("conversation health triggers after twenty exchanges", () => {
   const health = computeConversationHealth(turns);
 
   assert.equal(health.triggered, true);
-  assert.match(health.reasons[0], /20\+ exchanges/);
+  assert.match(health.reasons[0], /5\+ exchanges/);
   assert.match(health.summary, /Goal:/);
   assert.match(health.summary, /Decisions & constraints/);
 });
@@ -431,7 +433,7 @@ test("conversation health triggers on clear topic drift", () => {
   assert.equal(topicDriftDetected(turns), true);
 });
 
-test("conversation health catches sharp topic drift before twenty exchanges", () => {
+test("conversation health catches sharp topic drift before the exchange threshold", () => {
   const turns = [
     { prompt: "Explain Thor's powers and superhero abilities" },
     { prompt: "Compare Thor with Iron Man in Marvel stories" },
@@ -456,7 +458,7 @@ test("conversation health does not treat normal software subtopic changes as top
   assert.equal(topicDriftDetected(turns), false);
 });
 
-test("conversation health checkpoint waits for a fresh drift or twenty more turns", () => {
+test("conversation health checkpoint waits for a fresh drift or five more turns", () => {
   const turns = [
     { prompt: "Explain Thor's powers and superhero abilities" },
     { prompt: "Compare Thor with Iron Man in Marvel stories" },
@@ -498,6 +500,33 @@ test("conversation health does not trigger for correction language alone", () =>
   const health = computeConversationHealth(turns);
 
   assert.equal(health.triggered, false);
+});
+
+test("conversation starters are product-manager oriented and ready to submit", () => {
+  assert.ok(CONVERSATION_STARTERS.length >= 4);
+  for (const starter of CONVERSATION_STARTERS) {
+    assert.ok(starter.label.length > 3);
+    assert.match(starter.prompt, /product|roadmap|metric|launch|PRD|risk|manager|B2B/i);
+    assert.ok(starter.prompt.length > 80);
+  }
+});
+
+test("prototype guide flowchart documents all three phases and user control", () => {
+  const flowchart = readFileSync("public/phase-guide-flow.svg", "utf8");
+
+  assert.match(flowchart, /Context acquisition/);
+  assert.match(flowchart, /Answer plus evaluation/);
+  assert.match(flowchart, /Conversation health/);
+  assert.match(flowchart, /5\+ exchanges/);
+  assert.match(flowchart, /User controls judgment/);
+});
+
+test("prototype guide links to the public GitHub repository", () => {
+  const appSource = readFileSync("src/main.jsx", "utf8");
+
+  assert.match(appSource, /https:\/\/github\.com\/Jagadeesh11200\/Claude-Chat-Prototype\//);
+  assert.match(appSource, /Please visit the GitHub project for more implementation context/);
+  assert.match(appSource, /Jagadeesh11200\/Claude-Chat-Prototype/);
 });
 
 test("handoff summary is editable-ready and includes key sections", () => {
@@ -700,8 +729,8 @@ test("extreme combined flow sanitizes protocol labels and remains health-safe be
   assert.match(summary, /Open question 3/);
 });
 
-test("extreme health threshold triggers at twenty without relying on repetition", () => {
-  const turns = Array.from({ length: 20 }, (_, index) => ({
+test("extreme health threshold triggers at five without relying on repetition", () => {
+  const turns = Array.from({ length: 5 }, (_, index) => ({
     prompt: `Claude prototype scoped implementation step ${index}`,
     phase2Result: { answer: `Decision ${index}: continue the same prototype objective.` }
   }));
@@ -709,7 +738,7 @@ test("extreme health threshold triggers at twenty without relying on repetition"
 
   assert.equal(health.triggered, true);
   assert.equal(health.reasons.length, 1);
-  assert.match(health.reasons[0], /20\+ exchanges/);
+  assert.match(health.reasons[0], /5\+ exchanges/);
 });
 
 

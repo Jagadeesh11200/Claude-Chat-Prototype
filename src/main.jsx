@@ -12,6 +12,7 @@ import {
   Menu,
   MessageSquare,
   Minus,
+  MousePointer2,
   PanelLeft,
   Plus,
   RefreshCcw,
@@ -61,6 +62,7 @@ import {
   saveSessionsForUser,
   userNameFromEmail
 } from "./userStorage";
+import { CONVERSATION_STARTERS } from "./starterPrompts";
 import "./styles.css";
 
 function createId(prefix) {
@@ -220,6 +222,7 @@ function App() {
     || branchContextStatus === "ingesting"
     || Boolean(healthInterruption)
   );
+  const isGuidePage = window.location.pathname === "/guide";
 
   useEffect(() => {
     clearLegacySharedHistory();
@@ -297,8 +300,8 @@ function App() {
     }
   }
 
-  async function handlePhase1Submit() {
-    const cleanPrompt = prompt.trim();
+  async function handlePhase1Submit(promptOverride = prompt) {
+    const cleanPrompt = String(promptOverride || "").trim();
     if (!cleanPrompt || phase1Status === "loading" || branchContextBlocking) {
       return;
     }
@@ -905,6 +908,10 @@ function App() {
     return <LoginScreen onSignIn={handleSignIn} error={loginError} />;
   }
 
+  if (isGuidePage) {
+    return <GuidePage userName={currentUserName} onLogout={handleLogout} />;
+  }
+
   return (
     <main className={`app-shell ${sidebarOpen ? "" : "sidebar-collapsed"}`}>
       <TopChrome
@@ -961,7 +968,7 @@ function App() {
                       <ClaudeMark />
                       <h1>Hold onto your hats, {currentUserName}!</h1>
                     </header>
-                    <UsagePanel />
+                    <UsagePanel onStarterPrompt={handlePhase1Submit} />
                   </>
                 )}
               </>
@@ -1025,13 +1032,107 @@ function App() {
   );
 }
 
-function UsagePanel() {
+function UsagePanel({ onStarterPrompt }) {
   return (
     <section className="insight-panel starter-panel" aria-label="Guided context">
-      <p className="phase-nudge">
-        Send a prompt or add files. Gemini clarifies missing context, answers with inline reasoning and critique, then watches thread health so you can branch before drift creeps in.
-      </p>
+      <div className="starter-copy">
+        <span>Prototype guide</span>
+        <h2>Test how Claude Chat turns vague requests into inspectable answers.</h2>
+        <p>
+          Send a prompt or attach files to test the full loop. Phase 1 clarifies only decision-changing context: assumptions, extra or irrelevant details, output format, and file repercussions. Phase 2 answers with inline reasoning, shaky-claim highlights, citations when available, judgment-call guidance, and alternatives. Phase 3 warns after 5+ exchanges for testing, or when the topic meaningfully drifts, so you can continue or branch into a grouped chat.
+        </p>
+        <a className="starter-link" href="/guide">
+          <MousePointer2 size={14} />
+          <span>More details</span>
+        </a>
+      </div>
+      <div className="starter-actions" aria-label="Conversation starter prompts">
+        {CONVERSATION_STARTERS.map((starter) => (
+          <button
+            type="button"
+            key={starter.label}
+            onClick={() => onStarterPrompt(starter.prompt)}
+          >
+            <strong>{starter.label}</strong>
+            <span>{starter.prompt}</span>
+          </button>
+        ))}
+      </div>
     </section>
+  );
+}
+
+function GuidePage({ userName, onLogout }) {
+  return (
+    <main className="app-shell guide-shell">
+      <header className="top-chrome guide-chrome">
+        <a className="guide-chrome-link" href="/">
+          <ArrowLeft size={15} />
+          <span>Back to chat</span>
+        </a>
+        <div className="guide-chrome-actions">
+          <button className="logout-button" type="button" onClick={onLogout}>
+            <LogOut size={14} />
+            <span>Log out</span>
+          </button>
+        </div>
+      </header>
+      <section className="guide-page" aria-label="Prototype user guide">
+        <header className="guide-hero">
+          <div>
+            <span className="guide-kicker">Prototype user guide</span>
+            <h1>What to test in Claude Chat, {userName}</h1>
+            <p>
+              The prototype is built to show how an AI assistant can shape context before answering, make the answer inspectable, and protect long conversations from stale assumptions.
+            </p>
+            <p>
+              Please visit the GitHub project for more implementation context:{" "}
+              <a href="https://github.com/Jagadeesh11200/Claude-Chat-Prototype/" target="_blank" rel="noreferrer">
+                Jagadeesh11200/Claude-Chat-Prototype
+              </a>
+            </p>
+          </div>
+          <ClaudeMark />
+        </header>
+
+        <figure className="guide-flow">
+          <img src="/phase-guide-flow.svg" alt="Flowchart showing Phase 1 context acquisition, Phase 2 answer evaluation, and Phase 3 conversation health." />
+        </figure>
+
+        <section className="guide-grid" aria-label="Feature details">
+          <GuideFeature
+            label="Phase 1"
+            title="Context acquisition"
+            body="Gemini infers goal, scenario, answer form, and ambiguity. It asks concise clarifying questions only when the answer would materially change, surfaces assumptions when it proceeds, and checks attached files for source-of-truth or repercussion questions."
+          />
+          <GuideFeature
+            label="Phase 2"
+            title="Answer plus evaluation"
+            body="The answer stays readable, while reasoning trace, weak spots, confidence, verifiable citations, judgment-call guidance, and alternatives are folded into the UI as inline reveals, highlights, footer rows, and regeneration controls."
+          />
+          <GuideFeature
+            label="Phase 3"
+            title="Conversation health"
+            body="For testing, the health notice appears after 5+ exchanges or a meaningful topic drift. Users can continue the same chat or branch into a grouped chat with an editable handoff summary."
+          />
+          <GuideFeature
+            label="Control"
+            title="User stays in charge"
+            body="Users can edit a transaction, correct assumptions, add files, give judgment-call direction, regenerate, request an alternative, delete chats, or discard stale handoff context during a topic-drift branch."
+          />
+        </section>
+      </section>
+    </main>
+  );
+}
+
+function GuideFeature({ label, title, body }) {
+  return (
+    <article className="guide-feature">
+      <span>{label}</span>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </article>
   );
 }
 

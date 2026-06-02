@@ -1,6 +1,6 @@
 import { sanitizeAssistantText } from "./answerViewModel.js";
 
-export const HEALTH_EXCHANGE_THRESHOLD = 20;
+export const HEALTH_EXCHANGE_THRESHOLD = 5;
 
 export function computeConversationHealth(turns, options = {}) {
   const checkpointIndex = Math.max(0, Number(options.checkpointIndex || 0));

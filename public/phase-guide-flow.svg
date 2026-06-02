@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Chat guided answering flow</title>
+  <desc id="desc">A three phase flow from user input to context shaping, evaluated answer, and conversation health monitoring.</desc>
+  <rect width="1080" height="560" fill="#fbfbfa"/>
+  <rect x="28" y="26" width="1024" height="508" rx="12" fill="#f1f1ef" stroke="#e4e3df"/>
+  <text x="54" y="72" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600">Claude Chat Prototype Flow</text>
+  <text x="54" y="100" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="15">Every answer carries context, uncertainty, confidence, and user control.</text>
+
+  <rect x="54" y="145" width="178" height="100" rx="8" fill="#ffffff" stroke="#d9d8d3"/>
+  <text x="74" y="176" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">User input</text>
+  <text x="74" y="202" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Prompt, files, images,</text>
+  <text x="74" y="221" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">or chat history.</text>
+
+  <path d="M244 195H302" stroke="#aaa8a2" stroke-width="2" fill="none"/>
+  <path d="M302 195l-10-6v12z" fill="#aaa8a2"/>
+
+  <rect x="320" y="128" width="236" height="134" rx="8" fill="#ffffff" stroke="#d9d8d3"/>
+  <rect x="338" y="146" width="68" height="23" rx="6" fill="#e7e7e3"/>
+  <text x="352" y="163" fill="#64625c" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Phase 1</text>
+  <text x="338" y="195" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Context acquisition</text>
+  <text x="338" y="221" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Infer goal, scenario, form,</text>
+  <text x="338" y="240" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">ambiguity, assumptions, and</text>
+  <text x="338" y="259" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">file repercussions.</text>
+
+  <path d="M568 195H626" stroke="#aaa8a2" stroke-width="2" fill="none"/>
+  <path d="M626 195l-10-6v12z" fill="#aaa8a2"/>
+
+  <rect x="644" y="128" width="236" height="134" rx="8" fill="#ffffff" stroke="#d9d8d3"/>
+  <rect x="662" y="146" width="68" height="23" rx="6" fill="#d7e3fb"/>
+  <text x="676" y="163" fill="#2d5ea8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Phase 2</text>
+  <text x="662" y="195" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Answer plus evaluation</text>
+  <text x="662" y="221" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Answer once, then expose why,</text>
+  <text x="662" y="240" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">weak spots, citations, judgment</text>
+  <text x="662" y="259" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">calls, and alternatives.</text>
+
+  <path d="M762 274V330" stroke="#aaa8a2" stroke-width="2" fill="none"/>
+  <path d="M762 330l-6-10h12z" fill="#aaa8a2"/>
+
+  <rect x="644" y="348" width="236" height="128" rx="8" fill="#ffffff" stroke="#d9d8d3"/>
+  <rect x="662" y="366" width="68" height="23" rx="6" fill="#fbf1df"/>
+  <text x="676" y="383" fill="#8d5b16" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Phase 3</text>
+  <text x="662" y="413" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Conversation health</text>
+  <text x="662" y="439" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Warn after 5+ exchanges for</text>
+  <text x="662" y="458" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">testing, or when the topic</text>
+  <text x="662" y="477" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">meaningfully drifts.</text>
+
+  <path d="M632 413H566" stroke="#aaa8a2" stroke-width="2" fill="none"/>
+  <path d="M566 413l10-6v12z" fill="#aaa8a2"/>
+
+  <rect x="320" y="348" width="236" height="128" rx="8" fill="#ffffff" stroke="#d9d8d3"/>
+  <text x="338" y="386" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">User controls judgment</text>
+  <text x="338" y="412" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Edit prompts, correct assumptions,</text>
+  <text x="338" y="431" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">add direction, regenerate, request</text>
+  <text x="338" y="450" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">alternatives, or branch chats.</text>
+
+  <path d="M320 413H238" stroke="#aaa8a2" stroke-width="2" fill="none"/>
+  <path d="M238 413l10-6v12z" fill="#aaa8a2"/>
+
+  <rect x="54" y="348" width="178" height="128" rx="8" fill="#ffffff" stroke="#d9d8d3"/>
+  <text x="74" y="386" fill="#242421" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Next turn</text>
+  <text x="74" y="412" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Continue with better</text>
+  <text x="74" y="431" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">preferences and saved</text>
+  <text x="74" y="450" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="13">chat context.</text>
+
+  <path d="M143 348V257" stroke="#aaa8a2" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+  <path d="M143 257l-6 10h12z" fill="#aaa8a2"/>
+
+  <rect x="906" y="128" width="72" height="23" rx="6" fill="#d7e3fb"/>
+  <text x="919" y="145" fill="#2d5ea8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">reason</text>
+  <rect x="906" y="164" width="72" height="23" rx="6" fill="#fbf1df"/>
+  <text x="917" y="181" fill="#8d5b16" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">shaky</text>
+  <circle cx="918" cy="211" r="10" fill="#edf6e6"/>
+  <text x="914" y="216" fill="#5c8b38" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">✓</text>
+  <text x="935" y="216" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="12">verifiable</text>
+  <circle cx="918" cy="241" r="10" fill="#fbf1df"/>
+  <text x="914" y="246" fill="#8d5b16" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">~</text>
+  <text x="935" y="246" fill="#67655f" font-family="Segoe UI, Arial, sans-serif" font-size="12">judgment</text>
+</svg>
