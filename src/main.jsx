@@ -1,5 +1,6 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Analytics } from "@vercel/analytics/react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -1028,6 +1029,7 @@ function App() {
           />
         </section>
       </div>
+      <Analytics />
     </main>
   );
 }
